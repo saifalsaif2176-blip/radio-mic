@@ -131,7 +131,7 @@ body.isl #hi{color:#c98a00}
 </head>
 <body>
 <div class="w">
-<div class="hero"><p class="sch">🎙️ إذاعة مدرسة سعد ابن الحارث</p><h1>ستوديو المايك</h1><p class="sub">اقرأ فقرتك بصوت عالي، وأنا أتابعك كلمة كلمة وأقولك متى صرت جاهز</p></div>
+<div class="hero"><a class="b gh sm" id="back" href="https://claude.ai/artifact/VpkrP6862q9DjBjeiVReZv" style="text-decoration:none;margin-bottom:8px">↩️ رجوع لصفحة الإذاعة</a><p class="sch">🎙️ إذاعة مدرسة سعد ابن الحارث</p><h1>ستوديو المايك</h1><p class="sub">اقرأ فقرتك بصوت عالي، وأنا أتابعك كلمة كلمة وأقولك متى صرت جاهز</p></div>
 <div id="inapp"></div>
 <div class="cd stu" id="stu"></div>
 <p class="ft" style="text-align:center;font-size:12px;opacity:.75">المايك يسمعك عن طريق متصفح كروم نفسه، والصفحة ما ترسل ولا تحفظ صوتك أو اسمك في أي مكان، النتائج تنحفظ في جوالك بس.</p>
@@ -163,7 +163,7 @@ let h='<h2>🎙️ ستوديو التدريب</h2><p class="fx">'+(MK?'اقرأ
 h+='<div class="tabs">'+D.sg.map((g,i)=>'<button type="button" class="'+(i==j?'on':'')+'" data-stg="'+i+'">'+esc(D.em[i]+' '+g)+'</button>').join('')+'</div>';
 if(ST.m=='idle'||ST.m=='done'){
  h+='<label for="stx" style="font-weight:700;display:block;margin-top:8px">📄 نص الفقرة '+(SB[j]?'<button type="button" class="b gh sm" data-st="nx">🔀 نص ثاني</button>':'')+'</label><textarea id="stx" rows="3" placeholder="'+(j==1?'اكتب الآيات اللي بتقرأها (اختياري)…':j==6?'اكتب أبيات القصيدة (اختياري)…':'اكتب نص فقرتك هنا…')+'">'+esc(txt)+'</textarea>';
- h+=MK?'<div class="row"><button type="button" class="b a" data-st="mic">🎙️ ابدأ وأنا أسمعك</button><button type="button" class="b" data-st="tp">📜 وضع الملقّن</button></div>':'<div class="row"><button type="button" class="b a" data-st="tp">▶️ ابدأ التدريب</button></div>';
+ h+='<div class="row"><button type="button" class="b a" data-st="mic">🎙️ ابدأ وأنا أسمعك</button></div>';
  h+='<p class="fx" style="margin:6px 0 0">'+(tg<20?'⏱️ فقرتك قصيرة، اقرأها على مهلك بحدود '+tg+' ثواني':'⏱️ الوقت المثالي من ٢٠ إلى ٢٥ ثانية، وأقصى شيء ٤٠ ثانية')+'</p>';
 }
 if(ST.m=='err'){h+='<div class="hint" style="display:block">🎙️ '+esc(MERR[ST.err]||('المايك ما اشتغل.'))+'<br><span style="font-size:11px;opacity:.7">رمز المشكلة: '+esc(String(ST.err))+'</span></div><div class="row"><button type="button" class="b a" data-st="mic">🔁 جرّب المايك مرة ثانية</button><button type="button" class="b" data-st="tp">📜 كمّل بالملقّن</button></div>'}else if(ST.m=='rec'||ST.m=='tp'){const r=ST.m=='rec'?stMatch(txt,ST.heard+' '+(ST.ses||'')+' '+ST.part):null;
@@ -238,7 +238,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-st],[data-
  if(a=='ai'){stAI();return}
 },true);
 document.addEventListener('input',e=>{if(e.target.id=='stx'){ls(stTxtK(stSeg()),e.target.value);e.stopPropagation()}},true);
-const f=+(new URLSearchParams(location.search).get('f'));if(f>=0&&f<8&&location.search.includes('f='))ST.seg=f;
+const QS=new URLSearchParams(location.search),f=+QS.get('f');if(f>=0&&f<8&&QS.has('f')){ST.seg=f;const t=QS.get('t');if(t)ls(stTxtK(f),t.slice(0,3000))}
 stPaint();
 const SRx=window.SpeechRecognition||window.webkitSpeechRecognition;
 const INAPP=/; wv\)|Instagram|FBAN|FBAV|WhatsApp|Snapchat|TikTok|Line\//.test(navigator.userAgent);
